@@ -102,6 +102,12 @@ def EqualPartition (xs : List Nat) : Prop := ∃ n, Split xs n n
 /-- A finite list of polygons with signed multiplicities. -/
 abbrev Chain (V : Type) := List (Polygon V × Int)
 
+/-- Evaluate a signed list of polygons. Defining this fold first keeps the
+pattern matcher shared with the weight list, as in the proof library. -/
+def evalChain (t : Polygon V → Int) : Chain V → Int
+  | [] => 0
+  | (p,w) :: ps => w * t p + evalChain t ps
+
 /-- List of positive weights for a chain with nonzero multiplicities. -/
 def weights : Chain V → List Nat
   | [] => []
