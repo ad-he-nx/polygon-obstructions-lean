@@ -1,0 +1,122 @@
+version: v0.4
+project:
+  name: Every non-word-representable graph contains an induced gluing of polygons
+  description: A finite simple graph is word-representable exactly when it contains no induced
+    gluing of polygons satisfying the side-pairing and partition conditions. On n ≥ 3 vertices
+    it suffices to use at most 2^n polygons before making copies, each of length at most n and
+    weight less than (n³ + 1)^(2^n).
+  authors:
+  - Adam Henriksson
+  responsible_maintainers:
+  - Adam Henriksson
+  license: CC-BY-4.0
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05C62
+  - 05C75
+  - 05C20
+sources:
+- title: Every non-word-representable graph contains an induced gluing of polygons
+  authors:
+  - Adam Henriksson
+  id: doi:10.5281/zenodo.25618512
+  location: paper.pdf
+  type: paper
+  relationship: formalizes
+  author_endorsement: participated
+  license: CC-BY-4.0
+  note: Revised preprint, 25 December 2026.
+- title: A polygon construction for forbidden induced subgraphs of word-representable graphs
+  authors:
+  - Adam Henriksson
+  id: doi:10.5281/zenodo.25173282
+  location: https://zenodo.org/records/25173282
+  type: paper
+  relationship: background
+  author_endorsement: participated
+  license: CC-BY-4.0
+  note: First version, 14 December 2026.
+- title: A comprehensive introduction to the theory of word-representable graphs
+  authors:
+  - S. Kitaev
+  type: paper
+  relationship: background
+  note: Section 9 asks for a forbidden induced subgraph description, reference 6.
+  location: https://arxiv.org/abs/1705.05924
+- title: Semi-transitive orientations and word-representable graphs
+  authors:
+  - M. M. Halldórsson
+  - S. Kitaev
+  - A. Pyatkin
+  type: paper
+  relationship: background
+  note: Orientation characterization, reference 2.
+  id: doi:10.1016/j.dam.2015.07.033
+  location: https://doi.org/10.1016/j.dam.2015.07.033
+- title: A characterization of word-representable planar graphs by cyclic orders and partition
+    inequalities
+  authors:
+  - Adam Henriksson
+  type: paper
+  relationship: background
+  note: The earlier criterion for planar graphs, reference 4.
+  id: doi:10.5281/zenodo.25616837
+  location: https://doi.org/10.5281/zenodo.25616837
+related_formalizations:
+- id: https://zenodo.org/records/25618512
+  relationship: adapts
+  note: The modular UP0511 proof for Lean 4.19.0 accompanying the revised paper is the source of
+    the Lean 4.35.0 development.
+- id: https://github.com/ad-he-nx/planar-word-representability-lean
+  relationship: other
+  note: A separate criterion for planar graphs. No Lean modules are imported from that repository.
+status:
+  scope: Theorem 1, the forbidden induced subgraph characterization for all finite simple graphs
+    and the three simultaneous bounds on a witness for n ≥ 3.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - GPT-6.3 Astra
+    framework: OpenAI
+    tool_setup: The manuscript credits GPT-6.3 Astra with the main AI contributions to the proof
+      and reports AI assistance with the research, programs and draft.
+    cost:
+      wall_time: not tracked
+      spend_usd: not tracked
+      hardware: not tracked
+  - method: agent
+    models:
+    - GPT-6
+    framework: OpenAI Codex
+    tool_setup: Lean 4.35.0 port, standalone statements, comparison targets, local checks and submission
+      documentation.
+    cost:
+      wall_time: not tracked
+      spend_usd: not tracked
+      hardware: not tracked
+  spend_usd: not tracked
+fidelity:
+  divergences: An n-vertex graph is given on Fin n. Signed multiplicities encode the direction
+    of traversal and the positive number of copies. Every vertex of the induced graph must occur
+    as a corner. The examples, the small-order census and the additional corollaries are in the
+    library and are outside the comparison target.
+review:
+  status: self-assessed
+  notes: The Lean proof and the standalone statements compile on Lean 4.35.0. The axiom audit reports
+    only propext, Classical.choice and Quot.sound. The results have not been independently reviewed.
+alignment:
+  namespace: UP0511
+  statements:
+  - source: Theorem 1, induced polygon gluings and the bounded characterization
+    lean: UP0511.theorem1_full
+    module: Solution
+    status: proved

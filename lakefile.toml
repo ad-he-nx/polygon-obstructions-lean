@@ -1,0 +1,17 @@
+name = "polygon_obstructions_lean"
+defaultTargets = ["Challenge", "Solution"]
+
+[leanOptions]
+Elab.async = false
+
+[[lean_lib]]
+name = "UP0511"
+
+[[lean_lib]]
+name = "Checks"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

@@ -1,0 +1,9 @@
+name = "UP0511"
+version = "2.0.0"
+defaultTargets = ["UP0511", "Checks"]
+
+[[lean_lib]]
+name = "UP0511"
+
+[[lean_lib]]
+name = "Checks"

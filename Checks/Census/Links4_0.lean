@@ -1,0 +1,15 @@
+module
+
+public import Checks.Census.Base4
+
+@[expose] public section
+
+namespace UP0511.Census
+set_option maxHeartbeats 6000000
+set_option maxRecDepth 8192
+
+theorem link4_0 : ∀ c ∈ [0, 1, 3, 7], Supports 3 tree4 c := by
+  apply rows_ok [[18874577, 20971659, 20971673, 8389146, 20971729, 8389314, 8389328, 16778888], [6291665, 12583555, 12583576, 4195416, 10486984, 20972737, 20972744, 8390280], [23069392, 2097872, 6292568, 12584024, 6292680, 12584136, 18876040, 20973192], [14681736, 23070274, 23070288, 6293009, 23070344, 6293121, 6293128, 10487432]]
+  decide +kernel
+
+end UP0511.Census
